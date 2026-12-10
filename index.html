@@ -9,6 +9,41 @@
   <meta name="description" content="Max Wolf builds game systems in C++ and Unreal Engine, terminal software, and developer tools for Neovim.">
   <title>Max Wolf — Game systems &amp; developer tools</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <script>
+    (() => {
+      const storageKey = 'max-wolf-palette';
+      const root = document.documentElement;
+      const icon = document.querySelector('link[rel="icon"]');
+
+      function applyPalette(palette) {
+        root.dataset.palette = palette;
+        icon.setAttribute('href', palette === 'classic' ? 'assets/favicon-classic.png' : 'assets/favicon.png');
+      }
+
+      let initial = 'wolf';
+      try {
+        if (localStorage.getItem(storageKey) === 'classic') initial = 'classic';
+      } catch {
+        // Storage can be disabled. Switching still works for this visit.
+      }
+      applyPalette(initial);
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const picker = document.querySelector('.palette-picker');
+        picker.querySelector('input[value="' + initial + '"]').checked = true;
+        picker.hidden = false;
+        picker.addEventListener('change', event => {
+          const palette = event.target.value;
+          applyPalette(palette);
+          try {
+            localStorage.setItem(storageKey, palette);
+          } catch {
+            // Keep the user's selection in the current page.
+          }
+        });
+      });
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -24,6 +59,11 @@
       <a href="#about">About</a>
     </nav>
     <a class="button masthead-action" href="https://github.com/max-wolf-cpp">GitHub <span class="out" aria-hidden="true"></span></a>
+    <div class="palette-picker" role="radiogroup" aria-labelledby="palette-label" hidden>
+      <span id="palette-label">Palette</span>
+      <label><input type="radio" name="palette" value="classic"> Classic</label>
+      <label><input type="radio" name="palette" value="wolf" checked> Commander Wolf</label>
+    </div>
   </header>
   <main id="content" class="content">
     <section class="intro" aria-labelledby="name">
