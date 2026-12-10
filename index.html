@@ -3,71 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ed">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Max Wolf builds game systems in C++ and Unreal Engine, terminal software, and developer tools for Neovim.">
-  <title>Max Wolf — Game systems & developer tools</title>
+  <title>Max Wolf — Game systems &amp; developer tools</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
-  <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="monogram" href="#top" aria-label="Max Wolf, home">mw<span>.</span></a>
+  <aside class="release" aria-label="Release announcement">
+    <span>Commander Wolf v0.1.0 is available.</span>
+    <a href="https://github.com/max-wolf-cpp/commander-wolf/releases/tag/v0.1.0">View release</a>
+  </aside>
+  <header class="masthead">
+    <a class="brand" aria-label="Max Wolf, home" href="#top">mw<span>.</span></a>
     <nav aria-label="Main navigation">
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
-      <a class="external" href="https://github.com/max-wolf-cpp">GitHub<span class="out-arrow" aria-hidden="true"></span></a>
     </nav>
+    <a class="button masthead-action" href="https://github.com/max-wolf-cpp">GitHub <span class="out" aria-hidden="true"></span></a>
   </header>
-  <main class="wrap" id="content">
+  <main id="content" class="content">
     <section class="intro" aria-labelledby="name">
-      <div>
-        <div class="eyebrow occupation">Software engineer</div>
-        <h1 id="name">Max Wolf<span>.</span></h1>
-      </div>
-      <p>I build game systems in C++ and Unreal Engine, and tools for the way I work.</p>
+      <h1 id="name">Max Wolf — game systems and developer tools</h1>
+      <p>I’m a software engineer. I build game systems in C++ and Unreal Engine, and tools for the way I work.</p>
+      <p>My tools grew out of everyday tasks. I use <a href="#commander-wolf">Commander Wolf</a> to browse media in the terminal. For C++ projects on Windows, I use <a href="#neo-build">neo-build.nvim</a> and <a href="#msbuild-compdb">msbuild-compdb</a> to build and navigate code inside Neovim.</p>
     </section>
     <section id="projects" aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title">Selected projects</h2></div>
-      <article class="feature" aria-labelledby="commander-title">
-        <div class="feature-copy">
-          <p class="eyebrow feature-type">Terminal file manager</p>
-          <h3 id="commander-title">Commander <br>Wolf</h3>
-          <p class="summary">A two-pane file manager with Vim keys and a built-in media viewer. Browse a directory and preview photos, video, or documents right beside the file list.</p>
-          <p class="stack">Rust <i>·</i> C++23 <i>·</i> Lua</p>
-          <div class="feature-actions">
-            <a class="primary" href="https://github.com/max-wolf-cpp/commander-wolf/releases/latest">Download<span class="download-mark" aria-hidden="true">↓</span></a>
-            <a class="source external" href="https://github.com/max-wolf-cpp/commander-wolf">Source code<span class="out-arrow" aria-hidden="true"></span></a>
+      <h2 id="projects-title">Selected projects</h2>
+      <ul class="project-index" aria-label="Jump to a project">
+        <li><a class="wordmark commander-wordmark" href="#commander-wolf"><span class="pane-icon" aria-hidden="true"></span><span>Commander Wolf</span></a></li>
+        <li><a class="wordmark neo-wordmark" href="#neo-build"><span class="neo-icon" aria-hidden="true">&gt;_</span><span>neo-build.nvim</span></a></li>
+        <li><a class="wordmark db-wordmark" href="#msbuild-compdb"><span class="db-icon" aria-hidden="true">{ }</span><span>msbuild-compdb</span></a></li>
+      </ul>
+      <article class="featured project" id="commander-wolf" aria-labelledby="commander-title">
+        <div>
+          <h3 id="commander-title">Commander Wolf</h3>
+          <p>A two-pane terminal file manager with Vim keys and a built-in media viewer. Browse a directory and preview photos, video, or documents right beside the file list.</p>
+          <p class="meta">Rust · C++23 · Lua</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/max-wolf-cpp/commander-wolf/releases/latest">Download</a>
+            <a class="button secondary" href="https://github.com/max-wolf-cpp/commander-wolf">Source code</a>
           </div>
         </div>
-        <div class="feature-art">
-          <!-- The demo photo is credited in the Commander Wolf repository, docs/Media/CREDITS.md. -->
-          <a class="preview" href="assets/commander-wolf.webp" aria-label="Open full-size screenshot of Commander Wolf">
-            <img src="assets/commander-wolf.webp" width="1536" height="940" alt="Commander Wolf with a directory tree on the left and a gray wolf photograph and its file metadata on the right.">
-          </a>
-        </div>
+        <!-- The photo in the demo is credited in the Commander Wolf repository, docs/Media/CREDITS.md. -->
+        <a class="preview" href="assets/commander-wolf.webp" aria-label="Open full-size screenshot of Commander Wolf">
+          <img src="assets/commander-wolf.webp" width="1536" height="940" alt="Commander Wolf with a directory tree on the left and a gray wolf photograph and its file metadata on the right.">
+        </a>
       </article>
       <div class="tools">
-        <article class="tool" aria-labelledby="neo-title">
-          <p class="eyebrow">Neovim plugin</p>
-          <h3 id="neo-title"><a href="https://github.com/max-wolf-cpp/neo-build.nvim">neo-build.nvim<span class="out-arrow" aria-hidden="true"></span></a></h3>
+        <article class="project" id="neo-build" aria-labelledby="neo-title">
+          <h3 id="neo-title"><a href="https://github.com/max-wolf-cpp/neo-build.nvim">neo-build.nvim</a></h3>
           <p>Pick a build configuration, compile a Visual Studio solution, and run its startup project, all from Neovim.</p>
+          <pre aria-label="Example Neovim commands"><code>:NeoBuild build
+:NeoBuild run</code></pre>
         </article>
-        <article class="tool" aria-labelledby="db-title">
-          <p class="eyebrow">Command-line tool</p>
-          <h3 id="db-title"><a href="https://github.com/max-wolf-cpp/msbuild-compdb">msbuild-compdb<span class="out-arrow" aria-hidden="true"></span></a></h3>
+        <article class="project" id="msbuild-compdb" aria-labelledby="db-title">
+          <h3 id="db-title"><a href="https://github.com/max-wolf-cpp/msbuild-compdb">msbuild-compdb</a></h3>
           <p>Turn an MSBuild binary log into <code>compile_commands.json</code> so clangd sees the flags and include paths your C++ build actually uses.</p>
+          <pre aria-label="Example msbuild-compdb command"><code>msbuild-compdb --binlog msbuild.binlog</code></pre>
         </article>
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
-      <div>
-        <p>I’m Max. I work on game systems and developer tools. I was Technical Director on <em>Pioner</em> at GFA Games.</p>
-        <p>Most of my own tools start with something I want at my desk, whether that’s browsing images in the terminal or building a C++ project without leaving Neovim.</p>
-        <div class="profiles"><a class="external" href="https://github.com/max-wolf-cpp">GitHub<span class="out-arrow" aria-hidden="true"></span></a><a class="external" href="https://x.com/max_wolf_cpp">X / Twitter<span class="out-arrow" aria-hidden="true"></span></a></div>
-      </div>
+      <p>I was Technical Director on <em>Pioner</em> at GFA Games. These days I split my time between gameplay programming and building tools for developers.</p>
+      <p>Find me on <a href="https://github.com/max-wolf-cpp">GitHub</a> and <a href="https://x.com/max_wolf_cpp">X / Twitter</a>.</p>
     </section>
   </main>
 </body>
